@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para mi niña, María</title>
+<meta name="claude:search" content="Una tarjeta interactiva de Año Nuevo para María, con cuenta regresiva, fuegos artificiales y mensaje de amor. Tonos negro y dorado.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--a:#000000;--b:#14100a;--tinta:#f5ead0;--rosa:#e6c36a;--oro:#c9a043;--plata:#4a3d20;--carta:#0d0b07;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{font:300 1.08rem/1.8 Jost,system-ui,sans-serif;color:var(--tinta);background:linear-gradient(var(--a),var(--b)) fixed var(--a);text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#cielo{z-index:0}#fuegos{z-index:5}
+main{position:relative;z-index:1}
+section{max-width:36rem;margin:auto;padding:4rem 1.4rem}
+.pantalla{min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4rem}
+h1,h2,.frase{font-family:Parisienne,cursive;font-weight:400;color:var(--rosa);line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(3rem,15vw,4.8rem)}h2{font-size:clamp(2.5rem,11vw,3.6rem)}
+button{font:500 1rem Jost,sans-serif;cursor:pointer;border-radius:99px;border:1px solid var(--oro);background:var(--carta);color:var(--rosa);padding:.85rem 1.8rem;box-shadow:0 6px 24px #c9a04340;transition:transform .2s}
+button:hover{transform:translateY(-2px)}button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+[hidden]{display:none!important}
+.entra{animation:entra 1.2s ease both}@keyframes entra{from{opacity:0;transform:translateY(18px)}}
+#reloj{width:11rem;height:11rem;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--oro) var(--p,0%),var(--plata) 0)}
+#reloj span{width:10.4rem;height:10.4rem;border-radius:50%;background:var(--carta);display:grid;place-items:center;font:400 4.5rem Parisienne,cursive;color:var(--rosa)}
+.carta{background:var(--carta);border:1px solid var(--plata);outline:1px solid var(--oro);outline-offset:-8px;border-radius:12rem 12rem 14px 14px;padding:4.5rem 1.6rem 2.5rem;margin-top:2rem;box-shadow:0 20px 60px #c9a04326}
+.carta p{margin-top:1.2rem;text-align:left}
+#pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding:1.5rem 11%;scrollbar-width:none}
+figure{flex:0 0 100%;scroll-snap-align:center;background:#fff;color:#4d2b3c;padding:.7rem .7rem 1rem;box-shadow:0 10px 30px #4d2b3c30;border-radius:4px}
+figure div,figure img{display:grid;place-items:center;width:100%;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(150deg,#fbe3ec,#e9e7ef);font-size:3.5rem;color:#c25b82}
+figcaption{font:400 1.5rem Parisienne,cursive;margin-top:.6rem}
+nav{display:flex;justify-content:center;align-items:center;gap:1.2rem}nav button{padding:.5rem 1.1rem}
+.frase{font-size:clamp(2.2rem,10vw,3.2rem)}
+#corazon{font-size:5rem;color:var(--rosa);margin:2rem 0 .5rem;animation:late 1.4s ease-in-out infinite;text-shadow:0 0 30px #c9a043}
+@keyframes late{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas><canvas id="fuegos" aria-hidden="true"></canvas>
+<main>
+<section id="inicio" class="pantalla entra">
+  <h1>Para mi niña, María ❤️</h1>
+  <p>Hay algo que quiero decirte antes de comenzar un nuevo año...</p>
+  <button id="abrir">Tengo algo para ti</button>
+</section>
+<section id="cuenta" class="pantalla entra" hidden>
+  <div id="reloj" role="timer" aria-label="Cuenta regresiva"><span id="num">10</span></div>
+  <p>Tu sorpresa está por llegar…</p>
+</section>
+<div id="sorpresa" hidden>
+  <section class="entra">
+    <div class="carta">
+      <h2>Feliz Año Nuevo, mi niña ❤️</h2>
+      <p>Quiero comenzar este nuevo año dándote las gracias. Gracias por permitirme compartir un año más contigo, por cada momento, cada sonrisa, cada conversación y por todas esas pequeñas cosas que hicieron que este año fuera especial para mí.</p>
+      <p>No sabes lo feliz que me hace tenerte en mi vida. Me siento muy afortunado de poder compartir mis días contigo y de haber coincidido con una persona tan especial como tú.</p>
+      <p>Gracias por dejarme conocerte un poquito más, por permitirme estar a tu lado y por todos los momentos que hemos construido juntos. Me llevo muchísimos recuerdos bonitos de este año y espero que podamos crear muchos más.</p>
+      <p>Deseo que este nuevo año esté lleno de felicidad para ti, que cumplas tus sueños, que nunca te falten motivos para sonreír y que puedas sentirte tan especial como realmente eres.</p>
+      <p>No sé exactamente qué nos traerá este nuevo año, pero sí sé que me hace muy feliz tenerte en mi vida y que quiero seguir compartiendo momentos contigo.</p>
+      <p>Gracias por este año, mi niña. Te amo muchísimo. ❤️</p>
+    </div>
+  </section>
+  <section class="pantalla">
+    <p class="frase">Por otro año de momentos bonitos contigo, mi niña</p>
+    <div id="corazon" aria-hidden="true">♥</div>
+    <p class="frase">Con todo mi amor ❤️</p>
+    <button id="otra">Ver los fuegos otra vez</button>
+  </section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), calma=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+const cielo=$("cielo"),fx=$("fuegos"),c=cielo.getContext("2d"),f=fx.getContext("2d");
+let W,H,luces=[],chispas=[];
+function medir(){W=innerWidth;H=innerHeight;for(const k of [cielo,fx]){k.width=W;k.height=H}
+  luces=Array.from({length:70},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:i%7?Math.random()*2+.6:Math.random()*8+6,v:Math.random()*.25+.05,t:Math.random()*6,col:["#e6c36a","#c9a043","#8f7430","#fff1c4"][i%4]}))}
+function estrella(x,y,r){c.beginPath();c.moveTo(x,y-r*3);c.quadraticCurveTo(x,y,x+r*3,y);c.quadraticCurveTo(x,y,x,y+r*3);c.quadraticCurveTo(x,y,x-r*3,y);c.quadraticCurveTo(x,y,x,y-r*3);c.fill()}
+function cuadro(t){c.clearRect(0,0,W,H);
+  for(const l of luces){if(!calma){l.y-=l.v;if(l.y<-20)l.y=H+20}
+    c.fillStyle=l.col;c.globalAlpha=(l.r>5?.18:.75)*(.6+.4*Math.sin(t/700+l.t));
+    if(l.r>2&&l.r<5)estrella(l.x,l.y,l.r);else{c.beginPath();c.arc(l.x,l.y,l.r,0,7);c.fill()}}
+  f.clearRect(0,0,W,H);chispas=chispas.filter(p=>p.a>0);
+  for(const p of chispas){p.x+=p.dx;p.y+=p.dy;p.dy+=.025;p.dx*=.98;p.dy*=.98;p.a-=.011;f.globalAlpha=Math.max(p.a,0);f.fillStyle=p.col;f.beginPath();f.arc(p.x,p.y,2.2,0,7);f.fill()}
+  requestAnimationFrame(cuadro)}
+function fuegos(){if(calma)return;for(let i=0;i<6;i++)setTimeout(()=>{const x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.4),col=["#e6c36a","#d4a843","#fff1c4","#b8903f"][i%4];
+  for(let n=0;n<56;n++){const g=n/56*6.283,v=1.5+Math.random()*2.5;chispas.push({x,y,dx:Math.cos(g)*v,dy:Math.sin(g)*v,a:1,col})}},i*450)}
+addEventListener("resize",()=>{if(innerWidth!==W)medir();else{H=innerHeight;cielo.height=fx.height=H}});
+medir();requestAnimationFrame(cuadro);
+
+let reloj;
+function revelar(){clearInterval(reloj);$("cuenta").hidden=true;$("sorpresa").hidden=false;scrollTo(0,0);fuegos()}
+$("abrir").onclick=()=>{$("inicio").hidden=true;$("cuenta").hidden=false;let n=10;
+  reloj=setInterval(()=>{n--;$("num").textContent=n;$("reloj").style.setProperty("--p",(10-n)*10+"%");if(n<=0)revelar()},1000)};
+$("otra").onclick=fuegos;
+</script>
+</body>
+</html>
