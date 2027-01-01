@@ -25,18 +25,10 @@ button:hover{transform:translateY(-2px)}button:focus-visible{outline:3px solid v
 #reloj span{width:10.4rem;height:10.4rem;border-radius:50%;background:var(--carta);display:grid;place-items:center;font:400 4.5rem Parisienne,cursive;color:var(--rosa)}
 .carta{background:var(--carta);border:1px solid var(--plata);outline:1px solid var(--oro);outline-offset:-8px;border-radius:12rem 12rem 14px 14px;padding:4.5rem 1.6rem 2.5rem;margin-top:2rem;box-shadow:0 20px 60px #c9a04326}
 .carta p{margin-top:1.2rem;text-align:left}
-#pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding:1.5rem 11%;scrollbar-width:none}
-figure{flex:0 0 100%;scroll-snap-align:center;background:#fff;color:#4d2b3c;padding:.7rem .7rem 1rem;box-shadow:0 10px 30px #4d2b3c30;border-radius:4px}
-figure div,figure img{display:grid;place-items:center;width:100%;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(150deg,#fbe3ec,#e9e7ef);font-size:3.5rem;color:#c25b82}
-figcaption{font:400 1.5rem Parisienne,cursive;margin-top:.6rem}
-nav{display:flex;justify-content:center;align-items:center;gap:1.2rem}nav button{padding:.5rem 1.1rem}
-.frase{font-size:clamp(2.2rem,10vw,3.2rem)}
-#corazon{font-size:5rem;color:var(--rosa);margin:2rem 0 .5rem;animation:late 1.4s ease-in-out infinite;text-shadow:0 0 30px #c9a043}
-@keyframes late{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-#pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--oro);margin-bottom:1rem}
-#pista img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:center}
-nav{display:flex;justify-content:center;gap:1.2rem}
+#cinta{overflow:hidden;padding:2rem 0}
+#pista{display:flex;width:200%;animation:pasa 12s linear infinite}
+#pista img{width:25%;height:auto;aspect-ratio:16/9;object-fit:cover;padding:0 4px}
+@keyframes pasa{to{transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -63,10 +55,7 @@ nav{display:flex;justify-content:center;gap:1.2rem}
       <p>Gracias por este año, mi niña. Te amo muchísimo. ❤️</p>
     </div>
   </section>
-  <section aria-label="Fotos">
-    <div id="pista"><img src="imagen%20uno.png" alt="Imagen uno" width="1920" height="1080"><img src="imagen%20dos.png" alt="Imagen dos" width="1920" height="1080"><img src="imagen%20tres.png" alt="Imagen tres" width="1920" height="1080"></div>
-    <nav><button id="ant" aria-label="Imagen anterior">‹</button><button id="sig" aria-label="Imagen siguiente">›</button></nav>
-  </section>
+  <div id="cinta" aria-label="Fotos"><div id="pista"><img src="imagen%20uno.png" alt="Imagen uno" width="1920" height="1080"><img src="imagen%20dos.png" alt="Imagen dos" width="1920" height="1080"><img src="imagen%20uno.png" alt="" width="1920" height="1080"><img src="imagen%20dos.png" alt="" width="1920" height="1080"></div></div>
   <section class="pantalla">
     <p class="frase">Por otro año de momentos bonitos contigo, mi niña</p>
     <div id="corazon" aria-hidden="true">♥</div>
@@ -100,9 +89,6 @@ function revelar(){clearInterval(reloj);$("cuenta").hidden=true;$("sorpresa").hi
 $("abrir").onclick=()=>{$("inicio").hidden=true;$("cuenta").hidden=false;let n=10;
   reloj=setInterval(()=>{n--;$("num").textContent=n;$("reloj").style.setProperty("--p",(10-n)*10+"%");if(n<=0)revelar()},1000)};
 $("otra").onclick=fuegos;
-const pista=$("pista");
-const ir=d=>{const w=pista.clientWidth;if(w)pista.scrollTo({left:((Math.round(pista.scrollLeft/w)+d+3)%3)*w,behavior:"smooth"})};
-$("ant").onclick=()=>ir(-1);$("sig").onclick=()=>ir(1);if(!calma)setInterval(()=>ir(1),5000);
 </script>
 </body>
 </html>
