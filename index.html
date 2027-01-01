@@ -34,6 +34,9 @@ nav{display:flex;justify-content:center;align-items:center;gap:1.2rem}nav button
 #corazon{font-size:5rem;color:var(--rosa);margin:2rem 0 .5rem;animation:late 1.4s ease-in-out infinite;text-shadow:0 0 30px #c9a043}
 @keyframes late{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+#pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--oro);margin-bottom:1rem}
+#pista img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:center}
+nav{display:flex;justify-content:center;gap:1.2rem}
 </style>
 </head>
 <body>
@@ -59,6 +62,10 @@ nav{display:flex;justify-content:center;align-items:center;gap:1.2rem}nav button
       <p>No sé exactamente qué nos traerá este nuevo año, pero sí sé que me hace muy feliz tenerte en mi vida y que quiero seguir compartiendo momentos contigo.</p>
       <p>Gracias por este año, mi niña. Te amo muchísimo. ❤️</p>
     </div>
+  </section>
+  <section aria-label="Fotos">
+    <div id="pista"><img src="imagen%20uno.png" alt="Imagen uno" width="1920" height="1080"><img src="imagen%20dos.png" alt="Imagen dos" width="1920" height="1080"><img src="imagen%20tres.png" alt="Imagen tres" width="1920" height="1080"></div>
+    <nav><button id="ant" aria-label="Imagen anterior">‹</button><button id="sig" aria-label="Imagen siguiente">›</button></nav>
   </section>
   <section class="pantalla">
     <p class="frase">Por otro año de momentos bonitos contigo, mi niña</p>
@@ -93,6 +100,9 @@ function revelar(){clearInterval(reloj);$("cuenta").hidden=true;$("sorpresa").hi
 $("abrir").onclick=()=>{$("inicio").hidden=true;$("cuenta").hidden=false;let n=10;
   reloj=setInterval(()=>{n--;$("num").textContent=n;$("reloj").style.setProperty("--p",(10-n)*10+"%");if(n<=0)revelar()},1000)};
 $("otra").onclick=fuegos;
+const pista=$("pista");
+const ir=d=>{const w=pista.clientWidth;if(w)pista.scrollTo({left:((Math.round(pista.scrollLeft/w)+d+3)%3)*w,behavior:"smooth"})};
+$("ant").onclick=()=>ir(-1);$("sig").onclick=()=>ir(1);if(!calma)setInterval(()=>ir(1),5000);
 </script>
 </body>
 </html>
